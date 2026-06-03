@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network Security Config for EduManage (Capacitor)
+  ==================================================
+  Android 9+ (API 28+) blocks cleartext HTTP by default. This config:
+    1. Trusts the Capacitor internal WebView server (https://localhost)
+    2. Trusts Firebase / Google APIs (all use HTTPS — but explicitly
+       listing them prevents any future HTTP redirect from being blocked)
+    3. Keeps the default Android CA store for everything else
+-->
+<network-security-config>
+
+    <!-- Capacitor serves the web app from https://localhost inside the WebView.
+         Mark it as trusted and allow cleartext for localhost calls just in case. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- Firebase Firestore, Auth, and Storage -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">firebaseio.com</domain>
+        <domain includeSubdomains="true">firestore.googleapis.com</domain>
+        <domain includeSubdomains="true">identitytoolkit.googleapis.com</domain>
+        <domain includeSubdomains="true">securetoken.googleapis.com</domain>
+        <domain includeSubdomains="true">firebase.googleapis.com</domain>
+        <domain includeSubdomains="true">googleapis.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- Default: trust system CAs for all other domains, block plaintext -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Debug overrides: allow user-installed certificates for easier debugging/traffic inspection in debug builds -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="user" />
+            <certificates src="system" />
+        </trust-anchors>
+    </debug-overrides>
+
+</network-security-config>

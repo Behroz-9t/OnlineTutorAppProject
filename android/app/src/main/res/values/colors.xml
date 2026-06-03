@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App brand colours -->
+    <color name="colorPrimary">#7C3AED</color>
+    <color name="colorPrimaryDark">#5B21B6</color>
+    <color name="colorAccent">#7C3AED</color>
+
+    <!--
+        Splash screen background — pure black to match the JS SplashScreen.
+        This is the colour Android shows BEFORE the WebView paints its first
+        frame, so it must match exactly to avoid a colour flash on startup.
+    -->
+    <color name="splashBackground">#000000</color>
+</resources>

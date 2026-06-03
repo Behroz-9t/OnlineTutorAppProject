@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- PWA manifest + theme -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#7c3aed">
+
+    <!-- CRITICAL: Force unregister any Service Workers in Capacitor/WebView/Local environments immediately.
+         In hybrid WebViews, Service Workers intercepting resource requests fail and return 408/0-byte responses,
+         which deadlocks the app and causes a permanent white screen.
+         We unregister them synchronously at parsing time before any subresources load. -->
+    <script>
+      (function() {
+        try {
+          var isLocalOrHybrid = false;
+          var origin = window.location.origin || '';
+          
+          if (
+            window.Capacitor || 
+            origin.indexOf('localhost') !== -1 || 
+            origin.indexOf('127.0.0.1') !== -1 || 
+            origin.indexOf('192.168.') !== -1 || 
+            origin.startsWith('capacitor://') || 
+            origin.startsWith('file://') || 
+            navigator.userAgent.indexOf('Electron') !== -1
+          ) {
+            isLocalOrHybrid = true;
+          }
+          
+          if (isLocalOrHybrid && ('serviceWorker' in navigator)) {
+            navigator.serviceWorker.getRegistrations().then(function(registrations) {
+              try {
+                if (registrations && registrations.length > 0) {
+                  var unregisteredAny = false;
+                  for (var i = 0; i < registrations.length; i++) {
+                    registrations[i].unregister();
+                    unregisteredAny = true;
+                  }
+                  
+                  if (unregisteredAny) {
+                    // Avoid infinite reload loop on slow devices by ensuring we only reload once per session
+                    var alreadyReloaded = false;
+                    try {
+                      alreadyReloaded = sessionStorage.getItem('sw_unregistered_reload');
+                    } catch (e) {}
+                    
+                    // Fallback to URL hash check if sessionStorage failed or wasn't set
+                    if (!alreadyReloaded && window.location.hash.indexOf('sw-unregistered') !== -1) {
+                      alreadyReloaded = true;
+                    }
+                    
+                    if (!alreadyReloaded) {
+                      try {
+                        sessionStorage.setItem('sw_unregistered_reload', 'true');
+                      } catch (e) {}
+                      try {
+                        window.location.hash = 'sw-unregistered';
+                      } catch (e) {}
+                      setTimeout(function() {
+                        window.location.reload();
+                      }, 150);
+                    }
+                  }
+                }
+              } catch(e) {}
+            }).catch(function() {});
+          }
+        } catch(e) {}
+      })();
+    </script>
+
+    <!-- Capacitor / PWA hints -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <!-- CRITICAL: set background BEFORE any JS/CSS loads so the
+         Android WebView never shows a white frame on startup     -->
+    <style>
+      html, body, #root {
+        margin: 0;
+        padding: 0;
+        background-color: #000000;
+        min-height: 100%;
+        height: 100%;
+      }
+      * { -webkit-tap-highlight-color: transparent; }
+    </style>
+
+    <title>EduManage</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

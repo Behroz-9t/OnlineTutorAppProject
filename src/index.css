@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   EduManage — Global Styles  (src/index.css)
+   ============================================================ */
+
+/* ── Prevent white flash before React mounts ───────────────
+   Sets the page background immediately via CSS before any
+   JavaScript runs. The app background colour #f8fafc is
+   slate-50 (light mode default). Once ThemeStyleInjector
+   fires it takes over via CSS custom properties.             */
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  min-height: 100%;
+  height: 100%;
+}
+
+#root {
+  min-height: 100%;
+  height: 100%;
+  background-color: transparent;
+}
+
+/* ── App fade-in animation ──────────────────────────────────
+   Used by the main app wrapper div in renderScreen().
+   Simple opacity fade — no translate, so it works in every
+   Android WebView including Capacitor.                       */
+@keyframes appFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Android viewport height fix ───────────────────────────
+   100dvh is the "dynamic viewport height" — it excludes the
+   Android status bar and virtual keyboard, preventing
+   layout overflow that could push content off-screen.
+   Fallback to 100vh for older WebViews.                      */
+.h-dvh {
+  height: 100dvh;
+  height: 100vh; /* fallback */
+}
+
+/* ── Remove tap highlight on Android ───────────────────────
+   The blue flash on tap is distracting in a native-feel PWA */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Prevent text size adjustment on orientation change ────*/
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ── Smooth scrolling on iOS / Android ─────────────────────*/
+* {
+  -webkit-overflow-scrolling: touch;
+}

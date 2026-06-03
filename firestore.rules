@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allows public read/write access to the database during development.
+    // WARNING: Anyone with your database reference can read and write to it.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

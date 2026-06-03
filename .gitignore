@@ -1,0 +1,82 @@
+# ==============================================================================
+# EduManage — Root .gitignore
+# ==============================================================================
+
+# ── 1. ENVIRONMENT VARIABLES & API KEYS (CRITICAL SECURITY) ───────────────────
+# Prevent local API keys, secrets, and environment profiles from leaking to GitHub
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.app
+*.env
+*.env.local
+
+# ── 2. FIREBASE & CLOUD CONFIGURATION ─────────────────────────────────────────
+# Ignore Firebase CLI state, cache, and execution logs
+.firebase/
+*-debug.log
+firebase-debug.log
+firestore-debug.log
+pubsub-debug.log
+ui-debug.log
+# Uncomment below if you want to keep your project alias configuration local
+# .firebaserc
+
+# ── 3. PRIVATE KEYSTORES & SIGNING KEYS (CRITICAL SECURITY) ───────────────────
+# Ignore Android release signing keys and certificate files
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+*.der
+*.pkcs12
+*.pfx
+
+# ── 4. MACHINE-SPECIFIC CONFIGURATIONS ────────────────────────────────────────
+# Ignore Android SDK paths and local developer properties
+local.properties
+android/local.properties
+android/app/google-services.json
+ios/App/GoogleService-Info.plist
+
+# ── 5. NODE & COMPILATION ARTIFACTS ──────────────────────────────────────────
+# Ignore package installations and production build outputs
+node_modules/
+dist/
+dist-ssr/
+build/
+out/
+release/
+package-lock.json.log
+
+# ── 6. ELECTRON WORKSPACE & PACKAGING ─────────────────────────────────────────
+# Ignore Electron-builder outputs and local binary caches
+.webpack/
+.next/
+*.vsix
+*.tgz
+
+# ── 7. SYSTEM & EDITOR CONFIGURATIONS ─────────────────────────────────────────
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Visual Studio Code workspace configuration (except extension suggestions)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# IntelliJ / Android Studio files
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Temporary editor backup files
+*.swp
+*.swo
+*~
+# ==============================================================================
